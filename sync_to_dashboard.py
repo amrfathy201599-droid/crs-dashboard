@@ -9,7 +9,7 @@ sync_to_dashboard.py
 import json, os, shutil, subprocess, sys, tempfile, time, datetime as dt
 
 # ===================== الإعدادات =====================
-EXCEL_PATH = r"Database.xlsx"      # مسار ملف الإكسل (ممكن مسار كامل مثلاً C:\Users\You\Desktop\Database.xlsx)
+EXCEL_PATH = r"E:\Power bi\Online Dashboard 1\Database.xlsx"      # مسار ملف الإكسل (ممكن مسار كامل مثلاً C:\Users\You\Desktop\Database.xlsx)
 SHEETS = ["Europe", "Africa", "Latin Amercain", "Local", "Orders"]   # لازم نفس أسماء الـ Dashboard
 WATCH_EVERY = 5                    # ثانية: كل قد إيه يشيك على تغيير الملف في وضع --watch
 # =====================================================
@@ -62,6 +62,8 @@ def sh(*cmd):
     return subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
 
 def run_once():
+    if os.path.isdir(os.path.join(HERE, ".git")):   # نجيب آخر نسخة من GitHub الأول عشان الرفع ميترفضش
+        sh("git", "pull", "--rebase", "--autostash")
     print(time.strftime("[%H:%M:%S]"), "قراءة الإكسل...")
     sheets = build()
     body = json.dumps(sheets, ensure_ascii=False, separators=(",", ":"))
